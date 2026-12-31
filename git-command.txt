@@ -1,0 +1,86 @@
+GIT COMMANDS REFERENCE
+======================
+
+1. SETUP & CONFIGURATION
+- git config --list                          Show all active configuration settings and sources
+- git config --global user.name "Name"       Set default commit author name
+- git config --global user.email "you@ex.com" Set default commit author email
+- git config --global core.editor "code --wait" Set default commit/rebase editor
+- git config --global init.defaultBranch main  Set default branch name for new repos
+- git config --global alias.st status        Create a custom shortcut alias (e.g., git st)
+
+2. CREATING & CLONING REPOSITORIES
+- git init                                   Initialize a new Git repo in current folder
+- git init <dir>                             Create a new directory and initialize a repo inside it
+- git clone <url>                            Clone a remote repository into a new folder
+- git clone --depth 1 <url>                  Shallow-clone only the latest commit history
+- git clone -b <branch> <url>                Clone a specific branch
+
+3. INSPECTING CHANGES & STAGING
+- git status                                 Show untracked, modified, and staged files
+- git status -s                              Show short-format status (M, A, ??)
+- git diff                                   Show unstaged changes in the working tree
+- git diff --staged                          Show staged changes queued for the next commit
+- git diff <branch1>..<branch2>              Compare changes between two branches or commits
+- git add <file>                             Stage a specific file
+- git add .                                  Stage all new, modified, and deleted files
+- git add -p                                 Interactively stage specific hunks/lines
+
+4. COMMITTING, STASHING & UNDOING
+- git commit -m "message"                    Record staged changes with a commit message
+- git commit -am "message"                   Stage tracked modified files and commit in one step
+- git commit --amend                         Modify last commit message or include staged changes
+- git stash                                  Save uncommitted work and clean working tree
+- git stash list                             List saved stashes
+- git stash apply / git stash pop            Reapply stash (pop also removes it from stash list)
+- git restore <file>                         Discard unstaged changes in a working-tree file
+- git restore --staged <file>                Unstage a file while keeping working-tree changes
+- git revert <commit>                        Create a new commit that safely undoes <commit>
+- git reset --soft HEAD~1                    Move HEAD back 1 commit, keep changes staged
+- git reset --hard HEAD~1                    Move HEAD back 1 commit, discard working/staged changes
+- git clean -fd                               Remove untracked files and untracked directories
+
+5. BRANCHING & MERGING
+- git branch                                 List local branches
+- git branch -a                              List local and remote-tracking branches
+- git branch <name>                          Create a new branch at current HEAD
+- git branch -d <name>                       Delete a merged local branch (-D to force delete)
+- git branch -m <new-name>                   Rename the current branch
+- git switch <branch>                        Switch to an existing branch
+- git switch -c <branch>                     Create and switch to a new branch
+- git merge <branch>                         Merge <branch> into the current branch
+- git merge --abort                          Abort an in-progress merge with conflicts
+- git rebase <base>                          Reapply current branch commits on top of <base>
+- git rebase -i HEAD~3                       Interactively squash, reorder, edit, or drop commits
+- git cherry-pick <commit>                   Copy a specific commit onto the current branch
+
+6. REMOTES & COLLABORATION
+- git remote -v                              Show remote names and fetch/push URLs
+- git remote add <name> <url>                Add a new remote (e.g., origin or upstream)
+- git remote rename <old> <new>              Rename a remote
+- git fetch                                  Download remote objects/refs without merging
+- git fetch --prune                          Fetch and remove stale remote-tracking branches
+- git pull                                   Fetch from remote and merge into current branch
+- git pull --rebase                          Fetch from remote and rebase current branch
+- git push                                   Push local commits to tracked upstream branch
+- git push -u origin <branch>                Push a new branch and set upstream tracking
+- git push origin --delete <branch>          Delete a branch on the remote
+
+7. HISTORY, INSPECTION & DEBUGGING
+- git log                                    Show full commit history
+- git log --oneline --graph --decorate       Show compact visual commit graph
+- git log -n 5                               Show the last 5 commits
+- git log -S "search_term"                   Find commits that added or removed a string
+- git show <commit>                          Show commit metadata, message, and diff
+- git blame <file>                           Show last commit/author per line of <file>
+- git bisect start                           Start binary search to find a bug-introducing commit
+- git tag                                      List tags
+- git tag -a v1.0.0 -m "Release v1.0.0"        Create an annotated tag (git push --tags to push)
+
+8. WORKTREES, SUBMODULES & MAINTENANCE
+- git worktree add <path> <branch>           Check out another branch in a separate folder
+- git worktree list                            List active working trees
+- git submodule add <url> <path>             Add another Git repository as a submodule
+- git submodule update --init --recursive    Initialize and update nested submodules
+- git gc                                       Clean up unnecessary files and optimize repo
+- git fsck                                     Verify integrity of Git objects
